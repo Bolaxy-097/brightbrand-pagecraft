@@ -1,18 +1,22 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import axiomLogo from "@/assets/axiom-logo.svg";
+import { whatsappUrl } from "@/lib/contact";
+import Logo from "@/components/Logo";
 const Footer = () => {
   const navLinks = [{
-    label: "About",
+    label: "À propos",
     href: "/about"
   }, {
     label: "Blog",
     href: "/blog"
   }, {
-    label: "Contact us",
+    label: "Contact",
     href: "/contact"
   }];
   const socialLinks = [{
+    label: "WHATSAPP",
+    href: whatsappUrl()
+  }, {
     label: "BUILT WITH LOVABLE",
     href: "https://lovable.dev"
   }];
@@ -24,7 +28,7 @@ const Footer = () => {
           {/* Logo - Left */}
           <div className="flex-shrink-0">
             <Link to="/" className="flex items-center">
-              <img src={axiomLogo} alt="AxiomAI" className="w-[120px]" />
+              <Logo />
             </Link>
           </div>
 
@@ -53,7 +57,7 @@ const Footer = () => {
           {/* Bottom Row */}
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="text-[13px] sm:text-[14px] text-foreground">
-              © 2026 AxiomAI. All rights reserved.
+              © 2026 SCAFME. Tous droits réservés.
             </p>
           </div>
         </div>

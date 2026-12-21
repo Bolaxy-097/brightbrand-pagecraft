@@ -1,27 +1,27 @@
 import { motion } from "framer-motion";
 const benefits = [{
-  title: "Optimized AI Costs",
-  description: "Control and predict AI spending with centralized management and usage insights.",
+  title: "Des équipements préservés",
+  description: "La protection contre les surtensions limite les dégâts sur vos appareils et vos machines.",
   filled: 1
 }, {
-  title: "Accelerated AI Deployment",
-  description: "Move AI solutions from pilot to production faster with standardized, enterprise-ready infrastructure.",
+  title: "Moins d'interruptions",
+  description: "Une installation mieux protégée et mieux suivie, c'est moins de pannes qui arrêtent votre activité.",
   filled: 2
 }, {
-  title: "Reduced Compliance Risk",
-  description: "Protect enterprise data with built-in security, governance, and auditability across all AI usage.",
+  title: "Des personnes en sécurité",
+  description: "Un tableau électrique sûr réduit les risques pour vos occupants, vos équipes et vos locaux.",
   filled: 4
 }, {
-  title: "Centralized Governance",
-  description: "Monitor AI usage, performance, and cost across teams from a single control layer.",
+  title: "Une vision claire",
+  description: "Le suivi à distance vous montre l'état de votre installation sans attendre un passage sur site.",
   filled: 4
 }, {
-  title: "Scalable Adoption Across Teams",
-  description: "Enable secure AI usage across departments without creating silos or operational friction.",
+  title: "Des interventions plus simples",
+  description: "Quand un problème survient, vous savez où regarder et nos techniciens interviennent mieux préparés.",
   filled: 5
 }, {
-  title: "Executive-Level Confidence",
-  description: "Provide leadership with transparency, accountability, and control over enterprise AI initiatives.",
+  title: "L'esprit tranquille",
+  description: "Une logette posée dans les règles et suivie dans le temps : vous pouvez vous concentrer sur l'essentiel.",
   filled: 6
 }];
 const ProgressIndicator = ({
@@ -53,7 +53,7 @@ const BenefitsSection = () => {
             once: true
           }} className="inline-block px-6 py-2 bg-[#F6F8F7] border border-[#E8E8E8] rounded-[100px] mb-2">
               <p className="text-[12px] font-medium text-[#1F2420]">
-                // Benefits //
+                // Bénéfices //
               </p>
             </motion.div>
             <motion.h2 initial={{
@@ -67,9 +67,9 @@ const BenefitsSection = () => {
           }} transition={{
             delay: 0.1
           }} className="text-2xl md:text-3xl lg:text-[40px] font-medium text-foreground leading-tight">
-              Measurable business value{" "}
+              Une électricité plus sûre,{" "}
               <br />
-              from enterprise AI
+              au quotidien
             </motion.h2>
           </div>
         <motion.div initial={{
@@ -84,9 +84,7 @@ const BenefitsSection = () => {
           delay: 0.2
         }} className="flex items-end justify-start lg:justify-end">
             <p className="text-base font-light text-muted-foreground max-w-lg">
-              AxiomAI helps organizations move from fragmented AI initiatives to a governed, scalable 
-              AI capability — delivering operational efficiency, reduced risk, and faster time to value 
-              across the enterprise.
+              SCAFME vous aide à passer d'une installation électrique subie à une installation protégée et maîtrisée, pour votre sécurité comme pour la continuité de votre activité.
             </p>
           </motion.div>
         </div>

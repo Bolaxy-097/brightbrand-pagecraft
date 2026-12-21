@@ -2,7 +2,6 @@ import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import heroVideo from "@/assets/hero-video.mp4";
-import LogoStrip from "@/components/LogoStrip";
 
 const HeroSection = () => {
   return (
@@ -15,19 +14,19 @@ const HeroSection = () => {
           className="text-center max-w-4xl mx-auto mb-8"
         >
           {/* Main Headline */}
-          <h1 className="text-[44px] sm:text-[60px] md:text-[76px] font-medium text-foreground leading-none mb-6 text-balance">
-            AxiomAI
+          <h1 className="text-[36px] sm:text-[52px] md:text-[64px] font-medium text-foreground leading-[1.05] mb-6 text-balance">
+            La sécurité et le contrôle électrique intelligent
           </h1>
 
           {/* Subheadline */}
           <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
-            Deploy trusted AI across your enterprise
+            SCAFME conçoit et installe des logettes électriques intelligentes qui protègent vos installations et vous permettent de les suivre à distance.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link to="/contact" className="inline-flex items-center gap-2 bg-foreground text-background hover:bg-foreground/90 rounded-full py-2 pr-2 pl-6 text-sm font-medium h-10 transition-colors">
-              TALK TO SALES
+              DEMANDER UN DEVIS
               <span className="bg-background rounded-full p-1.5">
                 <ArrowUpRight size={18} className="text-foreground" />
               </span>
@@ -58,11 +57,6 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
-      <div className="container mx-auto px-4">
-
-        {/* Client Logos */}
-        <LogoStrip />
-      </div>
     </section>
   );
 };

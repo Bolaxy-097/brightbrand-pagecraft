@@ -4,8 +4,8 @@ import FeaturesSection from "@/components/FeaturesSection";
 import BenefitsSection from "@/components/BenefitsSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import EnterpriseSection from "@/components/EnterpriseSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import PricingSection from "@/components/PricingSection";
+import TechnicalAdvantagesSection from "@/components/TechnicalAdvantagesSection";
+import ContactSection from "@/components/ContactSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -20,9 +20,9 @@ const Index = () => {
         <BenefitsSection />
         <HowItWorksSection />
         <EnterpriseSection />
-        <TestimonialsSection />
-        <PricingSection />
+        <TechnicalAdvantagesSection />
         <FAQSection />
+        <ContactSection />
         <CTASection />
       </main>
       <Footer />

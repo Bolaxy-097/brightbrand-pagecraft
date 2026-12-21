@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { MessageCircle, Send } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -19,28 +19,29 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
 
 const contactSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, { message: "Name is required" })
-    .max(100, { message: "Name must be less than 100 characters" }),
+    .min(1, { message: "Le nom est obligatoire" })
+    .max(100, { message: "Le nom doit contenir moins de 100 caractères" }),
   email: z
     .string()
     .trim()
-    .email({ message: "Please enter a valid email address" })
-    .max(255, { message: "Email must be less than 255 characters" }),
+    .email({ message: "Veuillez saisir une adresse e-mail valide" })
+    .max(255, { message: "L'e-mail doit contenir moins de 255 caractères" }),
   subject: z
     .string()
     .trim()
-    .min(1, { message: "Subject is required" })
-    .max(200, { message: "Subject must be less than 200 characters" }),
+    .min(1, { message: "L'objet est obligatoire" })
+    .max(200, { message: "L'objet doit contenir moins de 200 caractères" }),
   message: z
     .string()
     .trim()
-    .min(10, { message: "Message must be at least 10 characters" })
-    .max(2000, { message: "Message must be less than 2000 characters" }),
+    .min(10, { message: "Le message doit contenir au moins 10 caractères" })
+    .max(2000, { message: "Le message doit contenir moins de 2000 caractères" }),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -72,38 +73,26 @@ const Contact = () => {
 
     if (error) {
       toast({
-        title: "Message not sent",
-        description: "Something went wrong. Please try again or email us directly.",
+        title: "Message non envoyé",
+        description: "Une erreur est survenue. Réessayez ou écrivez-nous sur WhatsApp.",
         variant: "destructive",
       });
       return;
     }
 
     toast({
-      title: "Message sent!",
-      description: "Thank you for contacting us. We'll get back to you soon.",
+      title: "Message envoyé !",
+      description: "Merci de nous avoir contactés. Nous revenons vers vous rapidement.",
     });
     form.reset();
   };
 
   const contactInfo = [
     {
-      icon: Mail,
-      title: "Email",
-      details: "hello@axiom.ai",
-      link: "mailto:hello@axiom.ai",
-    },
-    {
-      icon: Phone,
-      title: "Phone",
-      details: "+1 (555) 123-4567",
-      link: "tel:+15551234567",
-    },
-    {
-      icon: MapPin,
-      title: "Office",
-      details: "123 Innovation Drive, San Francisco, CA 94105",
-      link: null,
+      icon: MessageCircle,
+      title: "WhatsApp",
+      details: WHATSAPP_DISPLAY,
+      link: whatsappUrl(),
     },
   ];
 
@@ -120,11 +109,10 @@ const Contact = () => {
             className="text-center max-w-3xl mx-auto"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Get in Touch
+              Demander un devis
             </h1>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Have questions about Axiom? We'd love to hear from you. Send us a
-              message and we'll respond as soon as possible.
+              Une question sur nos logettes électriques intelligentes ou un projet à chiffrer ? Écrivez-nous, nous vous répondons rapidement.
             </p>
           </motion.div>
         </section>
@@ -140,7 +128,7 @@ const Contact = () => {
               className="bg-card border border-border rounded-2xl p-8"
             >
               <h2 className="text-2xl font-semibold text-foreground mb-6">
-                Send us a message
+                Envoyez-nous un message
               </h2>
               <Form {...form}>
                 <form
@@ -153,10 +141,10 @@ const Contact = () => {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Name</FormLabel>
+                          <FormLabel>Nom</FormLabel>
                           <FormControl>
                             <Input
-                              placeholder="Your name"
+                              placeholder="Votre nom"
                               {...field}
                               className="bg-background"
                             />
@@ -170,11 +158,11 @@ const Contact = () => {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email</FormLabel>
+                          <FormLabel>E-mail</FormLabel>
                           <FormControl>
                             <Input
                               type="email"
-                              placeholder="your@email.com"
+                              placeholder="vous@exemple.com"
                               {...field}
                               className="bg-background"
                             />
@@ -189,10 +177,10 @@ const Contact = () => {
                     name="subject"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Subject</FormLabel>
+                        <FormLabel>Objet</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="What's this about?"
+                            placeholder="Demande de devis, question..."
                             {...field}
                             className="bg-background"
                           />
@@ -209,7 +197,7 @@ const Contact = () => {
                         <FormLabel>Message</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="Tell us more about your inquiry..."
+                            placeholder="Décrivez votre site et vos besoins..."
                             rows={6}
                             {...field}
                             className="bg-background resize-none"
@@ -226,11 +214,11 @@ const Contact = () => {
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
-                      "Sending..."
+                      "Envoi en cours..."
                     ) : (
                       <>
                         <Send className="w-4 h-4 mr-2" />
-                        Send Message
+                        Envoyer le message
                       </>
                     )}
                   </Button>
@@ -247,11 +235,10 @@ const Contact = () => {
             >
               <div>
                 <h2 className="text-2xl font-semibold text-foreground mb-6">
-                  Contact Information
+                  Nous contacter directement
                 </h2>
                 <p className="text-muted-foreground mb-8">
-                  Reach out to us through any of the following channels. Our team
-                  is available Monday through Friday, 9am to 6pm PST.
+                  Le plus rapide pour obtenir une réponse : écrivez-nous sur WhatsApp.
                 </p>
               </div>
 
@@ -274,6 +261,8 @@ const Contact = () => {
                       {item.link ? (
                         <a
                           href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="text-muted-foreground hover:text-primary transition-colors"
                         >
                           {item.details}
@@ -289,15 +278,10 @@ const Contact = () => {
               {/* Additional Info */}
               <div className="bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-2xl p-6">
                 <h3 className="font-semibold text-foreground mb-2">
-                  Looking for support?
+                  Pour préparer votre devis
                 </h3>
                 <p className="text-muted-foreground text-sm">
-                  For technical support or account-related questions, please visit
-                  our{" "}
-                  <a href="/blog" className="text-primary hover:underline">
-                    Help Center
-                  </a>{" "}
-                  or check out our documentation.
+                  Indiquez-nous le type de bâtiment, sa localisation et ce que vous souhaitez protéger ou suivre : nous pourrons vous répondre plus précisément.
                 </p>
               </div>
             </motion.div>

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
-import axiomLogo from "@/assets/axiom-logo.svg";
+import Logo from "@/components/Logo";
 import heroVideo from "@/assets/login-video.mp4";
 
 const emailSchema = z
@@ -152,7 +152,7 @@ const AdminLogin = () => {
           </div>
           {/* Logo */}
           <Link to="/" className="flex items-center mb-12 lg:mb-20">
-            <img src={axiomLogo} alt="AxiomAI" className="w-[120px]" />
+            <Logo />
           </Link>
 
           {/* Form container */}

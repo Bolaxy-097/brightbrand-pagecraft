@@ -258,14 +258,14 @@ const BlogPost = () => {
       <div className="min-h-dvh bg-background">
         <Header />
         <main id="main-content" tabIndex={-1} className="container mx-auto px-4 pt-32 pb-16 text-center">
-          <h1 className="text-3xl font-bold text-foreground mb-4">Article Not Found</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-4">Article introuvable</h1>
           <p className="text-muted-foreground mb-8">
-            The article you're looking for doesn't exist or has been removed.
+            L'article que vous cherchez n'existe pas ou a été supprimé.
           </p>
           <Link to="/blog">
             <Button variant="lime">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Blog
+              Retour au blog
             </Button>
           </Link>
         </main>
@@ -289,7 +289,7 @@ const BlogPost = () => {
           {/* Back Button */}
           <Link to="/blog" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to blog
+            Retour au blog
           </Link>
 
           {/* Article Header */}
@@ -323,7 +323,7 @@ const BlogPost = () => {
               )}
               <div className="flex items-center gap-1 text-muted-foreground">
                 <Clock className="w-3.5 h-3.5" />
-                <span>{readTime} min read</span>
+                <span>{readTime} min de lecture</span>
               </div>
             </div>
           </header>

@@ -5,20 +5,20 @@ import enterpriseVideo from "@/assets/enterprise-ball.mp4";
 
 const features = [
   {
-    title: "Technology & AI leadership",
-    description: "Standardize AI usage across the organization",
+    title: "Résidences et immeubles",
+    description: "Protéger les logements et les parties communes",
   },
   {
-    title: "Security & compliance teams",
-    description: "Ensure data protection, governance, and regulatory alignment",
+    title: "Commerces et bureaux",
+    description: "Préserver le matériel et éviter les arrêts d'activité",
   },
   {
-    title: "Operations & knowledge teams",
-    description: "Augment workflows with secure, reliable AI",
+    title: "Ateliers et sites industriels",
+    description: "Sécuriser les machines et suivre l'installation",
   },
   {
-    title: "Product & engineering teams",
-    description: "Embed AI into enterprise products and services",
+    title: "Institutions et collectivités",
+    description: "Garder le contrôle sur plusieurs bâtiments",
   },
 ];
 
@@ -35,11 +35,11 @@ const EnterpriseSection = () => {
         >
           <div className="inline-block px-6 py-2 bg-[#F6F8F7] border border-[#E8E8E8] rounded-[100px] mb-4">
             <p className="text-[12px] font-medium text-[#1F2420]">
-              // Who it's for //
+              // Pour qui //
             </p>
           </div>
           <h2 className="text-2xl md:text-3xl lg:text-[40px] font-medium text-foreground leading-tight">
-            Designed for enterprise AI adoption
+            Une logette intelligente pour chaque site
           </h2>
         </motion.div>
 
@@ -61,12 +61,12 @@ const EnterpriseSection = () => {
             />
             {/* Floating card */}
             <div className="absolute bottom-4 left-4 right-4 md:bottom-8 md:right-8 md:left-auto bg-background rounded-[16px] p-6 shadow-lg md:max-w-[320px]">
-              <p className="text-[20px] font-semibold text-foreground mb-2">Get started in minutes</p>
+              <p className="text-[20px] font-semibold text-foreground mb-2">Parlons de votre projet</p>
               <p className="text-[15px] text-muted-foreground mb-6 leading-relaxed">
-                Explore the platform, review enterprise capabilities, and understand how AI can be deployed safely across your organization
+                Décrivez-nous votre site et vos besoins : nous vous proposons la logette adaptée et un devis clair
               </p>
               <Button asChild variant="lime" size="default" className="rounded-full px-8">
-                <Link to="/contact">TALK TO SALES</Link>
+                <Link to="/contact">DEMANDER UN DEVIS</Link>
               </Button>
             </div>
           </div>

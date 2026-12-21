@@ -4,20 +4,20 @@ import { AddCircleIcon, MinusSignCircleIcon } from "hugeicons-react";
 
 const faqs = [
   {
-    question: "Can AxiomAI run in our private environment?",
-    answer: "Yes. We support private cloud, VPC, and on-premise deployments",
+    question: "Qu'est-ce qu'une logette électrique intelligente ?",
+    answer: "C'est un coffret qui regroupe la protection de votre installation électrique et des fonctions de suivi à distance, pour une alimentation plus sûre et mieux maîtrisée.",
   },
   {
-    question: "How do you handle data privacy?",
-    answer: "AxiomAI is designed with privacy-first principles. We offer data encryption at rest and in transit, role-based access controls, and compliance with major regulations including GDPR, HIPAA, and SOC 2.",
+    question: "Comment fonctionne le suivi à distance ?",
+    answer: "La logette est connectée : vous pouvez consulter l'état de votre installation sans vous déplacer. Nous vous montrons comment l'utiliser lors de la mise en service.",
   },
   {
-    question: "Does it support multiple AI models?",
-    answer: "Absolutely. AxiomAI provides a unified interface to orchestrate and manage multiple AI models from various providers, including OpenAI, Anthropic, and custom models.",
+    question: "Qui s'occupe de l'installation ?",
+    answer: "Nos techniciens se chargent de la pose, du raccordement et des contrôles avant la mise en service.",
   },
   {
-    question: "Is AxiomAI compliant with enterprise standards?",
-    answer: "Yes. We maintain SOC 2 Type II certification, ISO 27001 compliance, and support HIPAA BAA agreements for healthcare organizations.",
+    question: "Comment obtenir un devis ?",
+    answer: "Écrivez-nous sur WhatsApp ou remplissez le formulaire de contact en décrivant votre site. Nous revenons vers vous avec une proposition adaptée.",
   },
 ];
 
@@ -29,7 +29,7 @@ const FAQSection = () => {
   };
 
   return (
-    <section id="contact" className="py-12 md:py-20 bg-background">
+    <section id="faq" className="py-12 md:py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left Column - Header */}
@@ -45,7 +45,7 @@ const FAQSection = () => {
               </p>
             </div>
             <h2 className="text-2xl md:text-3xl lg:text-[40px] font-medium text-foreground leading-tight">
-              We're here to answer your questions
+              Vos questions, nos réponses
             </h2>
           </motion.div>
 

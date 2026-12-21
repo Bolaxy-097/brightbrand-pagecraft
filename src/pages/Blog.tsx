@@ -210,13 +210,13 @@ const Blog = () => {
         duration: 0.6
       }} className="text-center mb-16">
           <span className="inline-block mb-6 text-sm text-muted-foreground bg-muted/50 border border-border rounded-full py-[4px] px-[12px] font-light">
-            AxiomAI's blog
+            Le blog SCAFME
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
             Blog & Insights
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Explore innovative strategies, insights, and a wealth of inspiration every week on the AxiomAI blog, where we empower businesses with cutting-edge AI solutions.
+            Conseils, actualités et bonnes pratiques pour une installation électrique plus sûre et mieux maîtrisée.
           </p>
         </motion.div>
 
@@ -238,8 +238,8 @@ const Blog = () => {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input 
                   type="text" 
-                  aria-label="Search articles"
-                  placeholder="Search articles..." 
+                  aria-label="Rechercher un article"
+                  placeholder="Rechercher un article..." 
                   value={searchInput} 
                   onChange={e => setSearchInput(e.target.value)} 
                   maxLength={100} 
@@ -248,7 +248,7 @@ const Blog = () => {
                 {searchInput && (
                   <button 
                     type="button"
-                    aria-label="Clear search"
+                    aria-label="Effacer la recherche"
                     onClick={() => setSearchInput("")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   >
@@ -264,7 +264,7 @@ const Blog = () => {
                 <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground bg-muted hover:bg-muted/80 rounded-full transition-colors w-fit">
                   {selectedCategory 
                     ? categories?.find(c => c.id === selectedCategory)?.name 
-                    : "All categories"}
+                    : "Toutes les catégories"}
                   <ChevronDown className="w-4 h-4 text-muted-foreground" />
                 </button>
               </PopoverTrigger>
@@ -309,7 +309,7 @@ const Blog = () => {
           </div>
         </motion.div>
 
-        {/* Section 1: Latest Articles (visible on all screens) */}
+        {/* Section 1: Derniers articles (visible on all screens) */}
         {isLoading ? <div className="grid md:grid-cols-2 gap-6">
             <div className="animate-pulse">
               <div className="h-80 bg-muted rounded-2xl mb-4" />
@@ -333,7 +333,7 @@ const Blog = () => {
         duration: 0.6,
         delay: 0.2
       }} className="mb-12 md:mb-16">
-            <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-6 md:mb-8">Latest Articles</h2>
+            <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-6 md:mb-8">Derniers articles</h2>
             <div className="grid lg:grid-cols-2 gap-4">
               {/* Featured Large Card */}
               {latestPosts[0] && <Link to={`/blog/${latestPosts[0].slug}`} className="group h-full">
@@ -454,7 +454,7 @@ const Blog = () => {
           </motion.section>
         )}
 
-        {/* Section 2: Recent Articles - 3 column grid with vertical cards (hidden on mobile) */}
+        {/* Section 2: Articles récents - 3 column grid with vertical cards (hidden on mobile) */}
         {recentPosts.length > 0 && <motion.section initial={{
         opacity: 0
       }} animate={{
@@ -463,7 +463,7 @@ const Blog = () => {
         duration: 0.6,
         delay: 0.3
       }} className="mb-16 hidden md:block">
-            <h2 className="text-2xl font-semibold text-foreground mb-8">Recent Articles</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-8">Articles récents</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {recentPosts.map((post, index) => <motion.div key={post.id} initial={{
             opacity: 0,
@@ -518,14 +518,14 @@ const Blog = () => {
             </div>
           </motion.section>}
 
-        {/* Section 3: All Articles - Table layout with load more (desktop only) */}
+        {/* Section 3: Tous les articles - Table layout with load more (desktop only) */}
         {remainingPosts.length > 0 && (() => {
           const visiblePosts = remainingPosts.slice(0, visibleCount);
           const hasMore = visibleCount < remainingPosts.length;
 
           return (
             <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.4 }} className="hidden md:block">
-              <h2 className="text-2xl font-semibold text-foreground mb-8">All Articles</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-8">Tous les articles</h2>
               
               {/* Table */}
               <div className="border-t border-border">
@@ -577,7 +577,7 @@ const Blog = () => {
 
         {!isLoading && (!posts || posts.length === 0) && <div className="text-center py-16">
             <p className="text-muted-foreground text-lg">
-              No articles found. Try adjusting your search or filters.
+              Aucun article trouvé. Essayez de modifier votre recherche ou vos filtres.
             </p>
             {(searchInput || selectedCategory) && <button type="button" onClick={() => {
               setSearchInput("");

@@ -4,17 +4,17 @@ import { CheckmarkCircle02Icon } from "hugeicons-react";
 import scrollTunnelVideo from "@/assets/scroll-tunnel.mp4";
 
 const steps = [{
-  title: "Unified AI Governance",
-  description: "AxiomAI centralizes all AI initiatives into a single governed framework, ensuring compliance, security, and ethical standards across the organization. This gives leadership clear visibility and control over AI projects while reducing operational risks."
+  title: "Étude de vos besoins",
+  description: "Vous nous décrivez votre site et vos usages. Nous échangeons avec vous pour comprendre votre installation actuelle et ce que vous attendez de votre logette."
 }, {
-  title: "Scalable AI Infrastructure",
-  description: "Built on enterprise-grade infrastructure that scales with your needs, ensuring reliable performance at any volume."
+  title: "Proposition et devis",
+  description: "Nous vous proposons la logette adaptée et un devis clair, sans surprise."
 }, {
-  title: "Accelerated Deployment & Time-to-Value",
-  description: "Deploy AI solutions faster with pre-built templates, automated workflows, and streamlined integration processes."
+  title: "Installation et mise en service",
+  description: "Nos techniciens posent, raccordent et contrôlent votre logette avant de la mettre en service."
 }, {
-  title: "Operational Efficiency & Optimization",
-  description: "Maximize ROI with intelligent resource allocation, cost optimization, and continuous performance monitoring."
+  title: "Suivi à distance",
+  description: "Une fois la logette en service, vous suivez votre installation à distance et nous restons à vos côtés."
 }];
 
 const TIMER_DURATION = 10000; // 10 seconds
@@ -60,11 +60,11 @@ const HowItWorksSection = () => {
       }} className="mb-12">
           <div className="inline-block px-6 py-2 bg-[#F6F8F7] border border-[#E8E8E8] rounded-[100px] mb-2">
             <p className="text-[12px] font-medium text-[#1F2420]">
-              // Product explanation //
+              // Comment ça marche //
             </p>
           </div>
           <h2 className="text-2xl md:text-3xl lg:text-[40px] font-medium text-foreground">
-            How AxiomAI works
+            De votre demande à la mise en service
           </h2>
         </motion.div>
 
