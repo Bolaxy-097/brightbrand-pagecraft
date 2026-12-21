@@ -31,7 +31,7 @@ const App = () => (
       <AuthProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter basename="/brightbrand-pagecraft">
           <ScrollToTop />
           <SkipLink />
           <Routes>
